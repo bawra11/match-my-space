@@ -1,0 +1,8 @@
+{
+  // Point VS Code & Cursor to the project-local FVM SDK
+  "dart.flutterSdkPath": "/Users/explorex/Documents/dev/mms/.fvm/flutter_sdk",
+
+  // Optional: if you want the Dart SDK to match the FVM Flutter SDK explicitly
+  "dart.sdkPath": "/Users/explorex/Documents/dev/mms/.fvm/flutter_sdk/bin/cache/dart-sdk",
+}
+
