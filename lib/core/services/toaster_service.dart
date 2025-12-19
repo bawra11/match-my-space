@@ -83,7 +83,7 @@ class ToasterService {
   }
 
   void _show(String message, Color color, {Duration? duration}) {
-    final toastDuration = duration ?? const Duration(seconds: 30);
+    final toastDuration = duration ?? const Duration(seconds: 2);
 
     // Use root navigator overlay to show at top, above everything
     final rootNavigator = rootNavigatorKey.currentState;
