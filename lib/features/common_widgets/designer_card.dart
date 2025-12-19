@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../matches/models/designer.dart';
+import 'smart_button.dart';
 
 class DesignerCard extends StatelessWidget {
   const DesignerCard({
@@ -33,58 +34,78 @@ class DesignerCard extends StatelessWidget {
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(designer.name, style: theme.textTheme.titleLarge),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    Icon(Icons.star_rounded,
-                        color: theme.colorScheme.secondary),
-                    const SizedBox(width: 4),
-                    Text(designer.rating.toStringAsFixed(1)),
-                    const Spacer(),
-                    Text(designer.city,
-                        style: theme.textTheme.labelMedium
-                            ?.copyWith(color: theme.colorScheme.outline)),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: designer.tags
-                      .map((tag) => Chip(
-                            label: Text(tag),
-                            padding: const EdgeInsets.symmetric(horizontal: 4),
-                          ))
-                      .toList(),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  designer.bio,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodyMedium,
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    OutlinedButton(
-                      onPressed: onSeeMore,
-                      child: const Text('See More'),
-                    ),
-                    const Spacer(),
-                    FilledButton(
-                      onPressed: onContact,
-                      child: const Text('Contact Now'),
-                    ),
-                  ],
-                ),
-              ],
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(designer.name, style: theme.textTheme.titleLarge),
+                  const SizedBox(height: 4),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.star_rounded,
+                              color: theme.colorScheme.secondary,
+                              size: 20),
+                          const SizedBox(width: 4),
+                          Text(designer.rating.toStringAsFixed(1)),
+                        ],
+                      ),
+                      Text(designer.city,
+                          style: theme.textTheme.labelMedium
+                              ?.copyWith(color: theme.colorScheme.outline),
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.right),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: designer.tags
+                        .map((tag) => Chip(
+                              label: Text(tag),
+                              padding: const EdgeInsets.symmetric(horizontal: 4),
+                              backgroundColor: theme.colorScheme.secondaryContainer,
+                              labelStyle: TextStyle(color: theme.colorScheme.onSecondaryContainer),
+                            ))
+                        .toList(),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    designer.bio,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: SmartButton(
+                          variant: SmartButtonVariant.outlined,
+                          onPressed: onSeeMore,
+                          child: const Text('See More'),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: SmartButton(
+                          variant: SmartButtonVariant.filled,
+                          onPressed: onContact,
+                          child: const Text('Contact Now'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ],

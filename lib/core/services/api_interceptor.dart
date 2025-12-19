@@ -28,7 +28,7 @@ class ApiInterceptor extends Interceptor {
         final refreshed = await _attemptRefresh();
         if (refreshed) {
           bundle = _ref.read(authProvider).value?.bundle ??
-              await _tokenStorage.read();
+          await _tokenStorage.read();
         } else {
           await _ref.read(authProvider.notifier).logout();
         }

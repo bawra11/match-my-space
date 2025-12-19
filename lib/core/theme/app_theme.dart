@@ -35,21 +35,113 @@ class AppTheme {
   final ThemeData dark;
 
   static ThemeData _buildTheme(Brightness brightness) {
-    final seed = brightness == Brightness.light
-        ? const Color(0xFF4A6BFF)
-        : const Color(0xFF8FB1FF);
+    // Match My Space website color scheme
+    // Professional interior design palette with warm gold/amber primary and neutral grey secondary
+    final isLight = brightness == Brightness.light;
 
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: seed,
-      brightness: brightness,
-    );
+    final colorScheme = isLight
+        ? const ColorScheme.light(
+            // Primary: Orange/amber (#F68F11)
+            primary: Color(0xFFF68F11),
+            onPrimary: Color(0xFFFFFFFF),
+            primaryContainer: Color(0xFFFFE8D1),
+            onPrimaryContainer: Color(0xFF8B4A00),
+
+            // Secondary: Neutral grey (sophisticated, versatile)
+            secondary: Color(0xFF616161),
+            onSecondary: Color(0xFFFFFFFF),
+            secondaryContainer: Color(0xFFE0E0E0),
+            onSecondaryContainer: Color(0xFF424242),
+
+            // Tertiary: Soft teal (fresh, modern)
+            tertiary: Color(0xFF4A9B9B),
+            onTertiary: Color(0xFFFFFFFF),
+            tertiaryContainer: Color(0xFFE0F2F2),
+            onTertiaryContainer: Color(0xFF1F4F4F),
+
+            // Error
+            error: Color(0xFFBA1A1A),
+            onError: Color(0xFFFFFFFF),
+            errorContainer: Color(0xFFFFDAD6),
+            onErrorContainer: Color(0xFF410002),
+
+            // Surface colors
+            surface: Color(0xFFFAF9F6), // Warm off-white
+            onSurface: Color(0xFF1C1B18),
+            surfaceVariant: Color(0xFFE8E6E1),
+            onSurfaceVariant: Color(0xFF48463F),
+
+            // Background
+            background: Color(0xFFFFFBF7), // Cream white
+            onBackground: Color(0xFF1C1B18),
+
+            // Outline
+            outline: Color(0xFF7A7871),
+            outlineVariant: Color(0xFFCBC9C2),
+
+            // Shadow
+            shadow: Color(0xFF000000),
+            scrim: Color(0xFF000000),
+
+            // Inverse
+            inverseSurface: Color(0xFF31302C),
+            onInverseSurface: Color(0xFFF4F0E9),
+            inversePrimary: Color(0xFFFFB347),
+          )
+        : const ColorScheme.dark(
+            // Primary: Brighter orange for dark mode
+            primary: Color(0xFFFFB347),
+            onPrimary: Color(0xFF4A2A00),
+            primaryContainer: Color(0xFF8B5A00),
+            onPrimaryContainer: Color(0xFFFFE8D1),
+
+            // Secondary: Lighter neutral grey for dark mode
+            secondary: Color(0xFF9E9E9E),
+            onSecondary: Color(0xFF1C1C1C),
+            secondaryContainer: Color(0xFF424242),
+            onSecondaryContainer: Color(0xFFE0E0E0),
+
+            // Tertiary: Lighter teal for dark mode
+            tertiary: Color(0xFF6BCBCB),
+            onTertiary: Color(0xFF003737),
+            tertiaryContainer: Color(0xFF1F4F4F),
+            onTertiaryContainer: Color(0xFFE0F2F2),
+
+            // Error
+            error: Color(0xFFFFB4AB),
+            onError: Color(0xFF690005),
+            errorContainer: Color(0xFF93000A),
+            onErrorContainer: Color(0xFFFFDAD6),
+
+            // Surface colors
+            surface: Color(0xFF1C1B18),
+            onSurface: Color(0xFFE6E1D9),
+            surfaceVariant: Color(0xFF48463F),
+            onSurfaceVariant: Color(0xFFCBC9C2),
+
+            // Background
+            background: Color(0xFF141310),
+            onBackground: Color(0xFFE6E1D9),
+
+            // Outline
+            outline: Color(0xFF949289),
+            outlineVariant: Color(0xFF48463F),
+
+            // Shadow
+            shadow: Color(0xFF000000),
+            scrim: Color(0xFF000000),
+
+            // Inverse
+            inverseSurface: Color(0xFFE6E1D9),
+            onInverseSurface: Color(0xFF31302C),
+            inversePrimary: Color(0xFFF68F11),
+          );
 
     final base = ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
       brightness: brightness,
-      scaffoldBackgroundColor:
-          brightness == Brightness.light ? Colors.white : Colors.black,
+      scaffoldBackgroundColor: colorScheme.background,
       visualDensity: VisualDensity.adaptivePlatformDensity,
       fontFamily: 'SF Pro Display',
     );
@@ -86,7 +178,7 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: colorScheme.surfaceContainerHighest,
+        fillColor: colorScheme.surfaceVariant.withOpacity(0.5),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide(color: colorScheme.outlineVariant),

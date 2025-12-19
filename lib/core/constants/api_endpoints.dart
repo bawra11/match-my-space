@@ -13,5 +13,8 @@ class ApiEndpoints {
   // User Data
   static const getUserData = '$baseUrl/api/Member/getUserData/';
   static const getDesignerData = '$baseUrl/api/Member/getDesignerData/';
+
+  // AI Chat
+  static const askAI = '$baseUrl/api/AiChat/askAI';
 }
 

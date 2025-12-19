@@ -3,7 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/services/ui_helper_service.dart';
+import '../../auth/presentation/login_modal.dart';
+import '../../auth/providers/auth_provider.dart';
 import '../../common_widgets/section_header.dart';
+import '../../common_widgets/smart_button.dart';
+import '../../common_widgets/user_avatar_button.dart';
 
 class LandingScreen extends ConsumerWidget {
   const LandingScreen({super.key});
@@ -11,7 +15,14 @@ class LandingScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ui = ref.watch(uiHelperProvider);
+    final authState = ref.watch(authProvider).value;
+    final isAuthenticated = authState?.isAuthenticated ?? false;
+
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Match My Space'),
+        actions: const [UserAvatarButton()],
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: ui.scaledPadding(context, horizontal: 20, vertical: 16),
@@ -27,14 +38,30 @@ class LandingScreen extends ConsumerWidget {
               Row(
                 children: [
                   Expanded(
-                    child: FilledButton(
-                      onPressed: () => context.push('/login'),
-                      child: const Text('Login / Register'),
+                    child: SmartButton(
+                      variant: SmartButtonVariant.filled,
+                      onPressed: () {
+                        if (isAuthenticated) {
+                          context.go('/dashboard');
+                        } else {
+                          showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            backgroundColor: Colors.transparent,
+                            barrierColor: Colors.black54,
+                            isDismissible: true,
+                            enableDrag: true,
+                            builder: (sheetContext) => const LoginModal(),
+                          );
+                        }
+                      },
+                      child: Text(isAuthenticated ? 'Go to Dashboard' : 'Login / Register'),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: OutlinedButton(
+                    child: SmartButton(
+                      variant: SmartButtonVariant.outlined,
                       onPressed: () => context.go('/'),
                       child: const Text('Try AI Chat'),
                     ),
@@ -47,6 +74,8 @@ class LandingScreen extends ConsumerWidget {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.go('/'),
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        foregroundColor: Theme.of(context).colorScheme.onPrimary,
         label: const Text('AI Chat'),
         icon: const Icon(Icons.smart_toy_outlined),
       ),
@@ -92,10 +121,22 @@ class _HeroSection extends StatelessWidget {
               const SizedBox(height: 16),
               Wrap(
                 spacing: 8,
-                children: const [
-                  Chip(label: Text('AI Concierge')),
-                  Chip(label: Text('Verified Designers')),
-                  Chip(label: Text('Cross-platform')),
+                children: [
+                  Chip(
+                    label: const Text('AI Concierge'),
+                    backgroundColor: theme.colorScheme.primaryContainer,
+                    labelStyle: TextStyle(color: theme.colorScheme.onPrimaryContainer),
+                  ),
+                  Chip(
+                    label: const Text('Verified Designers'),
+                    backgroundColor: theme.colorScheme.primaryContainer,
+                    labelStyle: TextStyle(color: theme.colorScheme.onPrimaryContainer),
+                  ),
+                  Chip(
+                    label: const Text('Cross-platform'),
+                    backgroundColor: theme.colorScheme.primaryContainer,
+                    labelStyle: TextStyle(color: theme.colorScheme.onPrimaryContainer),
+                  ),
                 ],
               ),
             ],
