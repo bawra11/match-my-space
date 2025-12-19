@@ -35,9 +35,11 @@ class LandingScreen extends ConsumerWidget {
               const SizedBox(height: 24),
               _ValuePromise(ui: ui),
               const SizedBox(height: 24),
-              Row(
-                children: [
-                  Expanded(
+              Center(
+                child: SizedBox(
+                  width: double.infinity,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 400),
                     child: SmartButton(
                       variant: SmartButtonVariant.filled,
                       onPressed: () {
@@ -49,8 +51,6 @@ class LandingScreen extends ConsumerWidget {
                             isScrollControlled: true,
                             backgroundColor: Colors.transparent,
                             barrierColor: Colors.black54,
-                            isDismissible: true,
-                            enableDrag: true,
                             builder: (sheetContext) => const LoginModal(),
                           );
                         }
@@ -58,26 +58,21 @@ class LandingScreen extends ConsumerWidget {
                       child: Text(isAuthenticated ? 'Go to Dashboard' : 'Login / Register'),
                     ),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: SmartButton(
-                      variant: SmartButtonVariant.outlined,
-                      onPressed: () => context.go('/'),
-                      child: const Text('Try AI Chat'),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ],
           ),
         ),
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => context.go('/'),
-        backgroundColor: Theme.of(context).colorScheme.primary,
-        foregroundColor: Theme.of(context).colorScheme.onPrimary,
-        label: const Text('AI Chat'),
-        icon: const Icon(Icons.smart_toy_outlined),
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(bottom: 50),
+        child: FloatingActionButton.extended(
+          onPressed: () => context.go('/'),
+          backgroundColor: Theme.of(context).colorScheme.primary,
+          foregroundColor: Theme.of(context).colorScheme.onPrimary,
+          label: const Text('AI Chat'),
+          icon: const Icon(Icons.smart_toy_outlined),
+        ),
       ),
     );
   }
@@ -121,6 +116,7 @@ class _HeroSection extends StatelessWidget {
               const SizedBox(height: 16),
               Wrap(
                 spacing: 8,
+                runSpacing: 8,
                 children: [
                   Chip(
                     label: const Text('AI Concierge'),

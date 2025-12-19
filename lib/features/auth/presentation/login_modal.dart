@@ -144,8 +144,9 @@ class _LoginModalState extends ConsumerState<LoginModal> {
     final keyboardHeight = MediaQuery.of(context).viewInsets.bottom;
     final screenHeight = MediaQuery.of(context).size.height;
     final safeAreaTop = MediaQuery.of(context).padding.top;
-    // Login mode uses smaller height (0.65), register mode uses larger (0.85)
-    final heightFactor = _mode == AuthMode.login ? 0.65 : 0.85;
+    // Login mode uses smaller height (0.30), register mode uses larger (0.75)
+    final heightFactor = _mode == AuthMode.login ? 0.30 : 0.75;
+    // final heightFactor = _mode == AuthMode.login ? 0.65 : 0.85;
 
     // Calculate safe upward movement - don't move beyond SafeArea top
     // We can move up by keyboard height, but not more than available space above SafeArea
@@ -201,17 +202,6 @@ class _LoginModalState extends ConsumerState<LoginModal> {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Center(
-                      child: Container(
-                        height: 5,
-                        width: 60,
-                        margin: const EdgeInsets.only(bottom: 12),
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.outlineVariant,
-                          borderRadius: BorderRadius.circular(24),
-                        ),
-                      ),
-                    ),
                       // Success animation or form content
                       ConstrainedBox(
                         constraints: const BoxConstraints(minHeight: 400),
@@ -296,23 +286,23 @@ class _LoginModalState extends ConsumerState<LoginModal> {
         ),
         const SizedBox(height: 20),
         // Role toggle - show for both login and register
-        AnimatedSwitcher(
-          duration: const Duration(milliseconds: 300),
-          transitionBuilder: (child, animation) {
-            return FadeTransition(
-              opacity: animation,
-              child: SlideTransition(
-                position: Tween<Offset>(
-                  begin: const Offset(0, -0.1),
-                  end: Offset.zero,
-                ).animate(animation),
-                child: child,
-              ),
-            );
-          },
-          child: _buildRoleToggle(theme, isLoading),
-        ),
-        const SizedBox(height: 24),
+        // AnimatedSwitcher(
+        //   duration: const Duration(milliseconds: 300),
+        //   transitionBuilder: (child, animation) {
+        //     return FadeTransition(
+        //       opacity: animation,
+        //       child: SlideTransition(
+        //         position: Tween<Offset>(
+        //           begin: const Offset(0, -0.1),
+        //           end: Offset.zero,
+        //         ).animate(animation),
+        //         child: child,
+        //       ),
+        //     );
+        //   },
+        //   child: _buildRoleToggle(theme, isLoading),
+        // ),
+        // const SizedBox(height: 24),
         // Form fields with animation
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 300),
@@ -403,8 +393,8 @@ class _LoginModalState extends ConsumerState<LoginModal> {
                 ),
               ),
               const SizedBox(height: 20),
-              _buildRoleToggle(theme, false),
-              const SizedBox(height: 24),
+              // _buildRoleToggle(theme, false),
+              // const SizedBox(height: 24),
             ],
           ),
         ),

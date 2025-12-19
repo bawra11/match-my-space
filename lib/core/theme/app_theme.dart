@@ -211,6 +211,8 @@ class AppTheme {
         ),
         elevation: 8,
         showDragHandle: true,
+        dragHandleSize: const Size(60, 5),
+        dragHandleColor: colorScheme.outlineVariant,
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: colorScheme.surface,
